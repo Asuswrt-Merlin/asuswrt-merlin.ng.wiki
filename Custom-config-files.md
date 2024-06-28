@@ -26,6 +26,7 @@ The list of available config overrides:
  * cake-qos.conf (only cake-qos.conf.add supported)
  * dhcp6s.conf
  * dnsmasq.conf
+ * dnsmasq-INDEX.conf (for SDN, only .add is supported, INDEX = SDN index number)
  * exports (only exports.add supported)
  * fstab (only fstab supported, remember to create mount point through init-start first if it doesn't exist!)
  * group, gshadow, passwd, shadow (only .add versions supported)
@@ -40,6 +41,7 @@ The list of available config overrides:
  * smb.conf
  * snmpd.conf
  * stubby.yml (only stubby.yml.add supported)
+ * stubby-INDEX.yml (for SDN, only .add is supported, INDEX = SDN index number)
  * torrc
  * vsftpd.conf
  * upnp (for miniupnpd)
@@ -71,6 +73,7 @@ The list of available postconf scripts is:
  * avahi-daemon.postconf (Time Machine)
  * dhcp6s.postconf
  * dnsmasq.postconf
+ * dnsmasq-sdn.postconf (the SDN index number is passed as second argument, 1 is the first instance)
  * exports.postconf
  * fstab.postconf
  * group.postconf
@@ -90,6 +93,7 @@ The list of available postconf scripts is:
  * snmpd.postconf
  * strongswan.postconf
  * stubby.postconf
+ * stubby-sdn.postconf (the SDN index number is passed as second argument, 1 is the first instance)
  * torrc.postconf
  * upnp.postconf
  * vsftpd.postconf
