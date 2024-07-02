@@ -474,7 +474,7 @@ fi
 ^https://www.duckdns.org^
 
 Just replace `yoursubdomain` and `your-token` with the values you got
-from duckdns. The hostname you set up in the GUI doesn't matter, but I
+from duckdns. The hostname you set up in the GUI shouldn't matter, but I
 recommend setting it to your subdomain anyway.
 
 [source]
@@ -486,13 +486,13 @@ SUBDOMAIN="yoursubdomain"
 TOKEN="your-token"
 
 # no modification below needed
-curl --silent "https://www.duckdns.org/update?domains=$SUBDOMAIN&token=$TOKEN&ip=$1" >/dev/null 2>&1
-if [ $? -eq 0 ];
+if curl --silent "https://www.duckdns.org/update?domains=$SUBDOMAIN&token=$TOKEN&ip=$1" >/dev/null 2>&1
 then
-    /sbin/ddns_custom_updated 1
+    updated=1
 else
-    /sbin/ddns_custom_updated 0
+    updated=0
 fi
+/sbin/ddns_custom_updated $updated
 ----
 
 [[dyfi]]
