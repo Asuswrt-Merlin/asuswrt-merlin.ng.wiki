@@ -91,7 +91,22 @@ tailscale set --advertise-exit-node=false
 Many other options are available including LAN to LAN setups but that is beyond the scope of this guide.
 
 ## Updating Tailscale (or not).
-I recommend you _don't_ update Tailscale directly from the Tailscale website using the commands below as it may not be fully compatible with asuswrt-merlin. The Tailscale Entware package is periodically updated and can be upgraded just like any other Entware package using `opkg upgrade`.
+The Tailscale Entware package is periodically updated and can be upgraded just like any other Entware package using `opkg upgrade`. See [Known Issues](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Installing-Tailscale-through-Entware/#known-issues) below.
+```
+# opkg update
+Downloading https://bin.entware.net/aarch64-k3.10/Packages.gz
+Updated list of available packages in /opt/var/opkg-lists/entware
+
+# opkg upgrade
+Upgrading tailscale on root from 1.68.2-1 to 1.68.2-3...
+Downloading https://bin.entware.net/aarch64-k3.10/tailscale_1.68.2-3_aarch64-3.10.ipk
+Configuring tailscale.
+
+# /opt/etc/init.d/S06tailscaled restart
+ Shutting down tailscaled...              done.
+ Starting tailscaled...              done.
+```
+I recommend you _don't_ update Tailscale directly from the Tailscale website using the commands below as it may not be fully compatible with asuswrt-merlin.
 ```
 # tailscale update
 This will update Tailscale from 1.58 to 1.64.0. Continue? [y/n] y
