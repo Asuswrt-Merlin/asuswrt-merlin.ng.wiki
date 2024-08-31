@@ -39,6 +39,7 @@ step certificate create router router.pem router.key \
   --not-after 2160h --bundle \
   --insecure --no-password \
   --san <ROUTER_IP> --san <ROUTER_DNS_NAME>
+```
 
 ## Certificate Installation
 
