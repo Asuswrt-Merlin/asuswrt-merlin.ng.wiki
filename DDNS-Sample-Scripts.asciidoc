@@ -972,6 +972,34 @@ else
 fi
 ....
 
+== Njalla
+^https://njal.la/domains/^
+
+If you use Njalla for your domains, this script can update any Dynamic
+record on your account. To use this, replace `DOMAIN` and `KEY` with
+your own values. You can refer to the 
+https://njal.la/docs/ddns/[DDNS FAQ at Njalla] for steps required.
+
+[source]
+....
+#!/bin/sh
+
+# Update the following variables:
+DOMAIN="example.com" # Your domain, eg. example.com
+KEY="xxxxxxxxxxxxxxxx" # Your DDNS key available at https://njal.la/domains/ -> Manage
+
+# Should be no need to modify anything beyond this point
+IP="$(curl -fs4 https://myip.dnsomatic.com/)" # Retrieve IPv4 WAN address
+response=$(curl --silent curl -fs -o /dev/null "https://njal.la/update/?h=$DOMAIN&k=$KEY&auto")
+valid_resp="{\"status\": 200, \"message\": \"record updated\", \"value\": {\"A\": \"$IP\"}}"
+
+if [ "$response" == "$valid_resp" ]; then
+  /sbin/ddns_custom_updated 1
+else
+  /sbin/ddns_custom_updated 0
+fi
+....
+
 == OVH
 
 ^https://www.ovh.es/^
