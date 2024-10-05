@@ -348,6 +348,9 @@ and choose _display name_ (purportedly for forum use), this will also
 work in this script for user name. The suggestion above about running
 the _curl_ command directly from the command line to test is really
 useful!
+*2024-10-05 Update: DNS-O-Matic will now accept the full email address
+of an OpenDNS account as the username in the script above rather than
+using an OpenDNS 'display name'
 
 [[dnsexitcom]]
 == dnsExit.com
