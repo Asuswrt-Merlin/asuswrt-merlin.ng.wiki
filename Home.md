@@ -20,7 +20,7 @@ This is the official Wiki/documentation for Asuswrt-merlin, a custom firmware de
 3. [Customizing configuration files](/RMerl/asuswrt-merlin.ng/wiki/Custom-config-files)
 4. [DDNS Services](/RMerl/asuswrt-merlin.ng/wiki/DDNS-services)
 5. [Custom DDNS support](/RMerl/asuswrt-merlin.ng/wiki/Custom-DDNS)
-6. [SSHD](/RMerl/asuswrt-merlin.ng/wiki/SSHD)
+6. [SSH](/RMerl/asuswrt-merlin.ng/wiki/SSH)
 7. [Scheduled tasks (Cron jobs)](/RMerl/asuswrt-merlin.ng/wiki/Scheduled-tasks-(cron-jobs))
 8. [Enhanced traffic monitoring](/RMerl/asuswrt-merlin.ng/wiki/Enhanced-Traffic-monitoring)
 9. [Adjustable TCP/IP connection tracking setting](/RMerl/asuswrt-merlin.ng/wiki/Adjustable-TCPIP-connection-tracking)
