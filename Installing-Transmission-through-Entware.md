@@ -71,7 +71,7 @@ Your password will be hashed the first time Transmission runs, so it's safe to e
 We need to create a user script that will open the required port in the firewall.  If you changed this from the default value in settings.json then update this accordingly.
 
 ```
-nano -w /jffs/scripts/firewall-start
+nano -t /jffs/scripts/firewall-start
 ```
 
 Enter the following content (omit the first line if you already have an existing script)
