@@ -37,10 +37,10 @@ opkg install ca-bundle ca-certificates
 Create the data directories (adjust as desired):
 
 ```
-mkdir /mnt/sda1/Torrent/
-mkdir /mnt/sda1/Torrent/Incomplete
-mkdir /mnt/sda1/Torrent/Watch
-mkdir /mnt/sda1/Torrent/Completed
+mkdir /opt/Torrent/
+mkdir /opt/Torrent/Incomplete
+mkdir /opt/Torrent/Watch
+mkdir /opt/Torrent/Completed
 ```
 
 Make sure Transmission isn't already running, then edit its configuration:
