@@ -57,17 +57,19 @@ Use the following command to start the Tailscale daemon, or reboot the router.
 ### 4. Configure Tailscale as an exit node and subnet router
 This is a one-time task. If your LAN uses a different IP address or subnet mask change the command below to match your system.
 
-Copy your unique authentication URL and paste it into a browser. Connect the device using your Tailscale account. Find your router's name in the Tailscale Machines list, click on `...`/`Edit route settings...` and enable Subnet routes and Exit node.
-
-Return to your terminal session and you should see the "Success" message.
-
 ```
 # tailscale up --advertise-exit-node --advertise-routes=192.168.50.0/24
 
 To authenticate, visit:
 
         https://login.tailscale.com/a/xxxxxxxxxxxxx
+```
+Copy your unique authentication URL and paste it into a browser. Connect the device using your Tailscale account.
 
+Find your router's name in the Tailscale Machines list and click on `...`/`Disable key expiry`. Now click on `...`/`Edit route settings...` and enable Subnet routes and Exit node.
+
+Return to your terminal session and you should see the "Success" message.
+```
 Success.
 ```
 
