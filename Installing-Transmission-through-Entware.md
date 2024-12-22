@@ -53,9 +53,9 @@ nano -t /opt/etc/transmission/settings.json
 You will want to adjust the following paths:
 
 ```
-"download-dir": "/mnt/sda1/Torrent/Completed",
-"watch-dir": "/mnt/sda1/Torrent/Watch",
-"incomplete-dir": "/mnt/sda1/Torrent/Incomplete",
+"download-dir": "/opt/Torrent/Completed",
+"watch-dir": "/opt/Torrent/Watch",
+"incomplete-dir": "/opt/Torrent/Incomplete",
 ```
 
 It's also recommended to password-protect the webui.  Set the following parameters:
