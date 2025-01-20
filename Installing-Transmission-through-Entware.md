@@ -77,6 +77,7 @@ nano -t /jffs/scripts/firewall-start
 Enter the following content (omit the first line if you already have an existing script)
 ```
 #!/bin/sh
+iptables -I INPUT -p tcp --destination-port 9091 -j ACCEPT
 iptables -I INPUT -p tcp --destination-port 51413 -j ACCEPT
 iptables -I INPUT -p udp --destination-port 51413 -j ACCEPT
 ```
