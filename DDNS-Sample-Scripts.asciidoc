@@ -17,38 +17,84 @@ Asus DDNS as a custom script.
                                                                                       
 #!/bin/sh
 
-# Set the host name, ending with .asuscomm.com is optional
-HOSTNAME='test'
-
-# The IP address to use
-IP="$1"
-
 # Asus DDNS server
-ASUS_SERVER='nwsrv-ns1.asus.com'
+ASUS_SERVER='ns1.asuscomm.com'
+VPN_INTERFACE="wgc1" #WireGuard Interface
+DDNS_HOSTNAME="$(nvram get ddns_hostname_x)"  # e.g. "myhost.asuscomm.com" ending with .asuscomm.com is optional
+CUSID="$(nvram get oauth_dm_cusid)"           # might be blank if not account-bound
+ASUS_TOKEN="$(nvram get asusddns_token)"      # might be blank if not account-bound
+MODEL="$(nvram get productid)"                # e.g. "RT-AX88U"
+FIRMVER="$(nvram get firmver)"                # e.g. "3.0.0.4"
+BUILDNO="$(nvram get buildno)"                # e.g. "386"
+EXTENDNO="$(nvram get extendno)"              # e.g. "45956"
+FW_VERSION="${FIRMVER}.${BUILDNO}_${EXTENDNO}"
+
+echo "[ASUSDDNS-CURL] Starting manual Asus DDNS update..."
+
+# Loop until VPN tunnel is established or the timeout limit is reached
+COUNTER=0
+LIMIT=15
+while [ "$COUNTER" -le "$LIMIT" ] && ! ifconfig | grep -Fq "${VPN_INTERFACE}"; do
+    sleep 1
+    COUNTER=$((COUNTER + 1))
+done
+
+# If Interface was not found after waiting, exit the script
+if ! ifconfig | grep -Fq "${VPN_INTERFACE}"; then
+    echo "[ASUSDDNS-CURL] Error: VPN tunnel '${VPN_INTERFACE}' not established after timeout. Exiting."
+    exit 1
+fi
 
 # Router MAC address location is hardware dependent
 for LAN_MAC_NAME in et0macaddr et1macaddr et2macaddr; do
-	MAC_ADDR="$(nvram get "$LAN_MAC_NAME")"
-	if [ -n "$MAC_ADDR" ] && [ "$MAC_ADDR" != '00:00:00:00:00:00' ]; then
+	ROUTER_MAC_RAW="$(nvram get "$LAN_MAC_NAME")"
+	if [ -n "$ROUTER_MAC_RAW" ] && [ "$ROUTER_MAC_RAW" != '00:00:00:00:00:00' ]; then
 		break
 	fi
 done
 
-# Use openssl to generate the password
-PASSWORD="$(printf '%s' "${MAC_ADDR//:/}${IP//./}" | openssl md5 -hmac "$(nvram get secret_code)" 2>/dev/null | awk '{print toupper($2)}')"
+# Compute the MD5 hash of the colon-formatted MAC address
+SECRET_CODE=$(printf '%s' "$ROUTER_MAC_RAW" | md5sum | awk '{print $1}')
+echo "SECRET: $SECRET_CODE"
 
-# Try to update
-HTTP_RESULT="$(curl -fs -w '%{http_code}' -o /dev/null -u "${MAC_ADDR//:/}:$PASSWORD" "http://$ASUS_SERVER/ddns/update.jsp?hostname=${HOSTNAME%.asuscomm.com}.asuscomm.com&myip=$IP")"
+# Fetch your *external/public* IP address 
+VPNIP="$(curl -fs4 http://myip.dnsomatic.com/)"
 
+# Check if VPNIP is empty or not
+if [ -z "$VPNIP" ]; then
+    echo "[ASUSDDNS-CURL] Error: Unable to retrieve external IP."
+    exit 1
+else
+    echo "[ASUSDDNS-CURL] Retrieved VPN IP: $VPNIP"
+fi
+
+# Strip and Base64 encode the MAC address
+encoded_mac="$(printf '%s' "${ROUTER_MAC_RAW}" | tr -d ':' | base64 | tr -d '\n')"
+# Base64 encode the KEY prefixed with a colon
+encoded_key=$(printf ':%s' "$SECRET_CODE" | base64 | tr -d '\n')
+# Output the result with a colon in between
+AUTH=$(printf '%s:%s\n' "$encoded_mac" "$encoded_key")
+
+HTTP_RESULT="$(curl -fs -w '%{http_code}' -o /dev/null -H "Authorization: Basic $AUTH" "http://${ASUS_SERVER}/ddnsv2/update.jsp?hostname=${DDNS_HOSTNAME%.asuscomm.com}.asuscomm.com&myip=${VPNIP}&cusid=${CUSID}&ddnstoken=${ASUS_TOKEN}&model=${MODEL}&fw_ver=${FW_VERSION}")"
+echo "[ASUSDDNS-CURL] Server returned HTTP code: $HTTP_RESULT"
+
+# Stock Asuswrt treats 200, 220, or 230 as success
 # Full code list https://github.com/RMerl/asuswrt-merlin.ng/blob/master/release/src/router/inadyn/plugins/asuscomm.c#L293
 case "$HTTP_RESULT" in
 	200|220|230)
 		/sbin/ddns_custom_updated 1
+		echo "[ASUSDDNS-CURL] Manual DDNS update completed successfully!"
+
 	;;
 	*)
 		/sbin/ddns_custom_updated 0
+		echo "[ASUSDDNS-CURL] Manual DDNS update FAILED!"
 	;;
 esac
+
+echo "[ASUSDDNS-CURL] Done."
+exit 0
+#Updated 02/22/2025 By ExtremeFiretop
 
 ....
 
