@@ -5,11 +5,10 @@ Here is the working example. It requires that:
 
 `
 #!/bin/sh
-
 CERBU="MySerName"
 CERBP="MyPasswd"
 TXT_DOMAIN="mydomain.online"
-TXT_SUBDOMAIN="@" #@ - to assign an IP address to the domain itself (reg.ru standard) 
+TXT_SUBDOMAIN="@" #@ - to assign an IP address to the domain itself (reg.ru standard)
 IP=$1
 
 URL="https://api.reg.ru/api/regru2/zone/add_alias"
@@ -20,7 +19,7 @@ resp=$(curl -s -X POST "$URL" -H 'Content-Type: application/x-www-form-urlencode
 if echo "$resp" | grep -q '"result" : "success"'; then
 	/sbin/ddns_custom_updated 1
 	echo "success!"
-	logger "DDNS updated ${TXT_DOMAIN} set to ${IP}"
+	logger "DDNS updated ${TXT_DOMAIN} set to ${IP}
 else
 	echo "no success..."
 	/sbin/ddns_custom_updated 0
