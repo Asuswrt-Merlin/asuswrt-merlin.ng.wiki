@@ -3,7 +3,8 @@ Here is the working example. It requires that:
 *  DNS servers were set to ns1.reg.ru in your [control panel on reg.ru](https://www.reg.ru/user/account/#/card/111user1111/nss/)
 *  API control was allowed from the specified IP addresses only ([link](https://www.reg.ru/user/account/#/settings/api/))
 
-`#!/bin/sh
+`
+#!/bin/sh
 
 CERBU="MySerName"
 CERBP="MyPasswd"
