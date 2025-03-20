@@ -139,4 +139,4 @@ Set the hashing mode to "Source/Destination MAC, VLAN, EtherType, source MODID/p
 
 This method may be adapted to work with other Asus routers. Hint: Internal switch port mappings.
 
-More info Here http://forums.smallnetbuilder.com/showthread.php?t=20441
+More info Here https://www.snbforums.com/threads/how-to-link-aggregation-lacp-on-rt-ac68u-w-r-p.20441
