@@ -2,10 +2,8 @@ List of supported models:
 
  * RT-AX88U
  * GT-AX11000
- * RT-AX58U V1
- * RT-AX3000 V1 (same firmware as RT-AX58U)
- * RT-AX86U
- * RT-AX86S (same firmware as RT-AX86U)
+ * RT-AX58U V1 & RT-AX3000 V1
+ * RT-AX86U & RT-AX86S
  * RT-AX68U
  * GT-AXE11000
  * GT-AX6000
@@ -17,7 +15,8 @@ List of supported models:
  * RT-BE96U
  * GT-BE98_PRO
  * RT-BE86U
- * RT-BE88U
+ * RT-BE88U & RT-BE7200
+ * RT-BE92U
 
 No longer supported
  * RT-N16
@@ -28,7 +27,6 @@ No longer supported
  * RT-AC3200
  * RT-AC66U_B1
  * RT-AC68U (all versions and revisions)
- * RT-AC68U V4 (same firmware as RT-AC68U)
  * RT-AC68P
  * RT-AC68UF
  * RT-AC1900
