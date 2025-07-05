@@ -54,6 +54,7 @@ sudo dpkg --add-architecture i386
 Due to the i386 architecture being phased out, some extra steps are needed at least on arm systems
 
 from this page : https://askubuntu.com/questions/1211022/how-to-install-i386-amd64-packages-on-arm-or-any-other-arch-from-ubuntu-ports
+SKIP THIS STEP if your build machine ubuntu is amd64. This is only for arm64 build machines.
 
 ```bash
 # replace 'deb' with 'deb [arch=arm64]'
