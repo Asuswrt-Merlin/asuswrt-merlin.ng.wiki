@@ -129,6 +129,15 @@ echo "PATH=\$PATH:/opt/toolchains/crosstools-arm-gcc-5.5-linux-4.1-glibc-2.26-bi
 echo "PATH=\$PATH:/opt/toolchains/crosstools-aarch64-gcc-5.5-linux-4.1-glibc-2.26-binutils-2.28.1/usr/bin" >> ~/.profile
 ```
 
+**Broadcom HND BE ARM platform (RT-BE92U):**
+```bash
+sudo ln -s ~/am-toolchains/brcm-arm-hnd /opt/toolchains
+echo "export LD_LIBRARY_PATH=\$LD_LIBRARY:/opt/toolchains/crosstools-arm-gcc-10.3-linux-4.19-glibc-2.32-binutils-2.36.1/usr/lib" >> ~/.profile
+echo "export TOOLCHAIN_BASE=/opt/toolchains" >> ~/.profile
+echo "PATH=\$PATH:/opt/toolchains/crosstools-arm-gcc-10.3-linux-4.19-glibc-2.32-binutils-2.36.1/usr/bin" >> ~/.profile
+echo "PATH=\$PATH:/opt/toolchains/crosstools-aarch64-gcc-10.3-linux-4.19-glibc-2.32-binutils-2.36.1/usr/bin" >> ~/.profile
+```
+
 **Broadcom SDK6/SDK7 ARM platform (RT-AC68U, RT-AC88U, RT-AC3100, RT-AC5300):**
 
 ```bash
@@ -210,6 +219,13 @@ make gt-ax11000
 cd ~/amng-build/release/src-rt-5.02L.07p2axhnd
 make rt-ax68u
 ```
+
+**RT-BE92U firmware**
+```bash
+cd ~/amng-build/release/src-rt-5.04behnd.4916
+make rt-be92u
+```
+
 
 ## References
 
