@@ -8,7 +8,6 @@ To enable user scripts on an aimesh node, SSH into the node and run the followin
 ```
 nvram set jffs2_scripts="1"
 nvram commit
-reboot
 ```
 
 ## Available scripts:
