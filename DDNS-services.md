@@ -25,10 +25,22 @@ If you wish to use your local WAN IP instead of relying on the DDNS service's re
 checkip-command = "/usr/sbin/nvram get wan0_ipaddr"
 ```
 
-Verify the configuration using:
+On newer versions of Asuswrt-Merlin, the `nvram` binary is at `/bin`, so the correct line is:
+
+```
+checkip-command = "/bin/nvram get wan0_ipaddr"
+```
+
+You can verify the syntax of the configuration file using:
 
 ```
 inadyn --check-config -f "/jffs/inadyn.conf"
+```
+
+If you want to invoke a test run in the foreground with debug logging enabled, you can run:
+
+```
+inadyn -l debug -n --once -f "/jffs/inadyn.conf"
 ```
 
 Next, create a `ddns-start` script that will invoke In-a-dyn, pointed at your custom config. The script must be placed in `/jffs/scripts/`. The `--once` option will ensure that In-a-dyn will exit once it has completed its update (Asuswrt-Merlin runs In-a-dyn as a client rather than as a daemon). Such a script would look like this:
