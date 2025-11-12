@@ -17,6 +17,8 @@ List of supported models:
  * RT-BE86U
  * RT-BE88U & RT-BE7200
  * RT-BE92U
+ * RT-BE58_Go
+ * GT-BE19000AI
 
 No longer supported
  * RT-N16
