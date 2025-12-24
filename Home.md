@@ -6,9 +6,9 @@ Asuswrt-Merlin is a custom firmware designed for ASUS routers.
 &emsp13;[Usage](#usage)&ensp;&puncsp;●
 &emsp13;[OpenVPN](#openvpn)&ensp;&puncsp;●
 &emsp13;[Software repositories](#external-software-repositories)&ensp;&puncsp;●
-&emsp13;[Networking](#networking-how-tos-and-guides)&ensp;&puncsp;●
-&emsp13;[Miscellaneous guides](#miscellaneous-how-tos-and-guides)&ensp;&puncsp;●
 &emsp13;[Development](#development)&ensp;&puncsp;●
+&emsp13;[Networking](#networking-howto-and-guides)&ensp;&puncsp;●
+&emsp13;[Miscellaneous How-Tos](#misc-howto-and-guides)&ensp;&puncsp;●
 &emsp13;[Reference](#reference)
 
 ---
@@ -29,108 +29,103 @@ Asuswrt-Merlin is a custom firmware designed for ASUS routers.
 - [About Asuswrt and Asuswrt-Merlin][About]
 - [Features] 🔗
 - [Screenshots] 🔗
-- [Supported devices][deviceSupport]
+- [Supported devices](/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices)
 - [Installation]
-- [FAQ]
-- [Reverting to the stock Asuswrt firmware][Reverting]
-
-### Changelogs
-
-- 3006 branch (built on top of Asuswrt 5.0):
-  + [102 series][Changes-102] 🔗
-- 3004 branch (built on top of Asuswrt 4.0):
-  + [388 series][Changes-388] 🔗
-  + [386 series][Changes-386] 🔗
-- 3003 branch (where it all started, 2012–2018):
-  + [380 series][Changes-380] 🔗
+- Changelogs:
+  + 3006 branch (built on top of Asuswrt 5.0):
+    * [102 series][Changes-102] 🔗
+  + 3004 branch (built on top of Asuswrt 4.0):
+    * [388 series][Changes-388] 🔗
+    * [386 series][Changes-386] 🔗
+  + 3003 branch (where it all started, 2012–2018):
+    * [380 series)][Changes-380] 🔗
+- [Restoring the stock Asuswrt firmware][Reverting]
 
 ## Usage
 
-- [AiMesh]
-- [AMTM: Asuswrt-Merlin Terminal Menu][AMTM]
-- [Custom configuration files][customConfig]
-- [Custom SSL/TLS certificates (WebUI/FTP)][tlsCertificates]
-- [Enhanced traffic monitoring][trafficMonitor]
-- [Scheduled tasks][cronJobs] (`cron` jobs)
-- [SSH]
-- [User scripts][userScripts]
-- [VPN Director][vpnDirector]<br />
-  &emsp;_See also: [§ Policy-based routing](#policy-based-routing)_
-- [Wi-Fi Radar][wifiRadar]
-
-### DNS
-
-- [DNS Director][dnsDirector]
-- [DNS Privacy][dnsPrivacy] (DNS-over-TLS)
-  + [DNSCrypt (query encryption)][dnsCrypt]
-- [Dynamic DNS (DDNS)][DDNS]
-  + [Custom DDNS service support][customDDNS]
-
-### File storage
-
-- [Disk spindown at idle][diskSpindown]
-- [JFFS persistent on-board storage][jffsPartition]
-- [Mounting remote CIFS/SMB shares][cifsMount]
-- [Network File System (NFS) exports][nfsExports]
+1. [User scripts](/RMerl/asuswrt-merlin.ng/wiki/User-scripts)
+1. [JFFS](/RMerl/asuswrt-merlin.ng/wiki/JFFS)
+1. [Customizing configuration files](/RMerl/asuswrt-merlin.ng/wiki/Custom-config-files)
+1. [DDNS Services](/RMerl/asuswrt-merlin.ng/wiki/DDNS-services)
+1. [Custom DDNS support](/RMerl/asuswrt-merlin.ng/wiki/Custom-DDNS)
+1. [SSH](/RMerl/asuswrt-merlin.ng/wiki/SSH)
+1. [Scheduled tasks (Cron jobs)](/RMerl/asuswrt-merlin.ng/wiki/Scheduled-tasks-(cron-jobs))
+1. [Enhanced traffic monitoring](/RMerl/asuswrt-merlin.ng/wiki/Enhanced-Traffic-monitoring)
+1. [Adjustable TCP/IP connection tracking setting](/RMerl/asuswrt-merlin.ng/wiki/Adjustable-TCPIP-connection-tracking)
+1. [Mounting remote CIFS shares](/RMerl/asuswrt-merlin.ng/wiki/Mounting-remote-CIFS-shares)
+1. [Disk Spindown when idle](/RMerl/asuswrt-merlin.ng/wiki/Disk-Spindown-when-idle)
+1. [NFS Exports](/RMerl/asuswrt-merlin.ng/wiki/NFS-Exports)
+1. [DNS Director](/RMerl/asuswrt-merlin.ng/wiki/DNS-Director)
+1. [Using a custom webui/FTP SSL certificate](/RMerl/asuswrt-merlin.ng/wiki/Custom-SSL-certificates)
+1. [Wi-Fi Radar](/RMerl/asuswrt-merlin.ng/wiki/Wi-Fi-Radar)
+1. [DNS Privacy](/RMerl/asuswrt-merlin.ng/wiki/DNS-Privacy) (DNS-over-TLS)
+1. [AiMesh](/RMerl/asuswrt-merlin.ng/wiki/AiMesh)
+1. [AMTM - Asuswrt-Merlin Terminal Menu](/RMerl/asuswrt-merlin.ng/wiki/AMTM)
+1. [Policy-based routing through VPN Director](/RMerl/asuswrt-merlin.ng/wiki/VPN-Director)
 
 ## OpenVPN
 
-- [About OpenVPN][openVpnAbout]
-- [Configuration / Getting Started][openVpnConfiguration]
-- [Key/certificate generation using Easy-RSA][openVpnKeygen]
-- [Static IP addresses for clients][openVpnStaticIp]
-
-### Policy-based routing
-
-- [For versions 386.3 and older][pbr-386]
-- [Port-/MAC address-based routing: Manual method][pbrManual]
-- **DEPRECATED:**
-  + [~Manual method for **v380.xx firmware or later**~][pbr-380]
+1. [About OpenVPN](/RMerl/asuswrt-merlin.ng/wiki/About-OpenVPN)
+1. [Setting up OpenVPN](/RMerl/asuswrt-merlin.ng/wiki/Configuring-OpenVPN)
+1. [Generating certs with Easy-RSA](/RMerl/asuswrt-merlin.ng/wiki/Generating-OpenVPN-keys-using-Easy-RSA)
+1. [Policy-based routing (Before version 386.3)](/RMerl/asuswrt-merlin.ng/wiki/Policy-based-routing)
+1. [Policy-based routing - manual method **v380.xx firmware or later** now **DEPRECATED**](/RMerl/asuswrt-merlin.ng/wiki/Policy-based-routing-(manual-method))
+1. [Policy-based Port (or MAC address) routing - manual method](/RMerl/asuswrt-merlin.ng/wiki/Policy-based-Port-routing-(manual-method))
+1. [Static ip for OpenVPN clients](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Static-ip-for-OpenVPN-clients)
 
 ## External software repositories
 
 ### Entware
 
-- [What is Entware?][entwareAbout] 🔗
-- [Setting up Entware][entwareSetup]
+1. [Setting up Entware](/RMerl/asuswrt-merlin.ng/wiki/Entware)
+1. [Installing Transmission through Entware](/RMerl/asuswrt-merlin.ng/wiki/Installing-Transmission-through-Entware)
+1. [Lighttpd web server with PHP support through Entware](/RMerl/asuswrt-merlin.ng/wiki/Lighttpd-web-server-with-PHP-support-through-Entware)
+1. [Installing RTorrent through Entware](https://github.com/Entware-ng/Entware-ng/wiki/Using-Rtorrent) 🔗
+1. [Installing Deluge through Entware](/RMerl/asuswrt-merlin.ng/wiki/Installing-Deluge-through-Entware)
+1. [Webcam video surveillance Entware](http://www.hqt.ro/webcam-video-surveillance-via-mjpg-streamer-entware/) 🔗
 
-#### Software-specific guides
+### Chroot Debian
 
-- BitTorrent download managers:
-  + [Deluge][entwareDeluge]
-  + [RTorrent][entwareRtorrent] 🔗
-  + [Transmission][entwareTransmission]
-- [Lighttpd][entwareLighttpd] (web server w/ PHP support)
-- [MJPG Streamer][entwareMjpg] 🔗 (security webcam monitoring) _* archived at
-  the Wayback Machine_
-- [Tailscale][entwareTailscale] (mesh VPN service)
-
-### Debian Chroot
-
-1. [Plex Media Server on Arm Routers](http://www.hqt.ro/plex-media-server-through-debian-arm/) 🔗 ([Accessed by The Wayback Machine](https://web.archive.org/web/20230130003657/https://hqt.ro/plex-media-server-through-debian-arm/))
+1. [Plex Media Server on Arm Routers](http://www.hqt.ro/plex-media-server-through-debian-arm/) 🔗 ([Accessed by The Wayback Machine](https://web.archive.org/web/20230130003657/https://hqt.ro/plex-media-server-through-debian-arm/)) 
 1. [Plex Media Server on Armhf (RT-AX58U etc.) Routers](https://web.archive.org/web/20230512030731/https://hqt.ro/plex-media-server-on-asuswrt-armhf-routers/) 🔗 (accessed by the The Wayback Machine)
 1. [Debian 12 Bookworm + Plex Media Server (Asus RT-AX86S)](https://www.snbforums.com/threads/debian-12-bookworm-plex-media-server-asus-rt-ax86s.86175/) 🔗*
 *the most up-to-date guide, written for Arm64 routers, but works for Armhf too, just change to your processor architecture when installing debian through debootstrap)
 1. [Minidlna Upnp Media Server through debian](/RMerl/asuswrt-merlin.ng/wiki/Media-Server-through-debian) (link list)
 
-## Networking: How-Tos and Guides
+## Development
 
-- [Adaptive QoS optimization][adaptiveQos]
-- [Dnsmasq: Custom domain routing](/RMerl/asuswrt-merlin.ng/wiki/Custom-domains-with-dnsmasq)
-- [Iptables firewall: Tips and tricks](/RMerl/asuswrt-merlin.ng/wiki/Iptables-tips)
-- [TCP/IP connection tracking: Adjustable settings][conntrack]
-- [How to use Adblock Plus filter subscriptions to provide advertisement filtering to devices](/RMerl/asuswrt-merlin.ng/wiki/How-to-use-Adblock-Plus-filter-subscriptions-to-provide-advertisement-filtering-to-devices)
-- [Setting up an IPv6 tunnel through Hurricane Electric](/RMerl/asuswrt-merlin.ng/wiki/IPv6-tunnelling)
-- [How to dedicate SSID for VPN and SSID for regular ISP using OpenVPN](/RMerl/asuswrt-merlin.ng/wiki/How-to-setup-SSID-for-VPN-and-SSID-for-Regular-ISP-using-OpenVPN.)
-- [How to use ipset to block connections](/RMerl/asuswrt-merlin.ng/wiki/Using-ipset)
-- [Link Aggregation setup](/RMerl/asuswrt-merlin.ng/wiki/Link-Aggregation)
-- [Access modem Web UI on WAN port (no script)](/RMerl/asuswrt-merlin.ng/wiki/Access-modem-Web-UI-on-WAN-port-(no-script))
-- [Enforce the use of Google Safesearch on your LAN](/RMerl/asuswrt-merlin.ng/wiki/Enforce-Safesearch)
-- [How to have dedicated DHCP options bind to a specific SSID](/RMerl/asuswrt-merlin.ng/wiki/How-to-have-dedicated-DHCP-options-bind-to-a-specific-SSID)
-- [How to use Adblock using Pixelserv](https://github.com/RMerl/asuswrt-merlin.ng/wiki/How-to-use-Adblock-using-Pixelserv)
-- [How to block scanners, bots, malware, ransomware](https://github.com/RMerl/asuswrt-merlin.ng/wiki/How-to-block-scanners,-bots,-malware,-ransomware)
+1. [Download the latest source code from GitHub](/RMerl/asuswrt-merlin.ng/wiki/Download-the-latest-source-code-from-GitHub)
+1. [Compile from source](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Compile-Firmware-from-source)
+1. Setting up a virtual machine for building:
+   1. [Setting up a build VM under WSL2](/RMerl/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-under-WSL2)
+   1. [Setting up a build VM under Multipass](/RMerl/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-under-Multipass)
+   1. [Setting up a build VM in Docker](/RMerl/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-in-Docker)
+1. [Apply patches to source files](/RMerl/asuswrt-merlin.ng/wiki/Applying-patches-to-source-files)
+1. [Addons API](/RMerl/asuswrt-merlin.ng/wiki/Addons-API)
+1. **_OBSOLETE build instructions for older Linux versions_**:
+   1. [Compile from source using Ubuntu](/RMerl/asuswrt-merlin.ng/wiki/OBSOLETE-Compile-Firmware-from-source-using-Ubuntu)
+   1. [Compile from source using Linux Mint](/RMerl/asuswrt-merlin.ng/wiki/OBSOLETE-Compile-Firmware-from-source-using-Linux-Mint)
+   1. [Compiling from source using a Debian-based Linux Distribution](/RMerl/asuswrt-merlin.ng/wiki/OBSOLETE-Compiling-Firmware-from-source-using-a-Debian-based-Linux-Distribution)
 
-## Miscellaneous How-Tos and Guides
+## Networking HowTo and Guides
+
+1. [Iptables tricks and tips](/RMerl/asuswrt-merlin.ng/wiki/Iptables-tips)
+1. [How to use Adblock Plus filter subscriptions to provide advertisement filtering to devices](/RMerl/asuswrt-merlin.ng/wiki/How-to-use-Adblock-Plus-filter-subscriptions-to-provide-advertisement-filtering-to-devices)
+1. [Secure DNS queries using DNSCrypt](/RMerl/asuswrt-merlin.ng/wiki/Secure-DNS-queries-using-DNSCrypt)
+1. [Setting up an IPv6 tunnel through Hurricane Electric](/RMerl/asuswrt-merlin.ng/wiki/IPv6-tunnelling)
+1. [How to dedicate SSID for VPN and SSID for regular ISP using OpenVPN](/RMerl/asuswrt-merlin.ng/wiki/How-to-setup-SSID-for-VPN-and-SSID-for-Regular-ISP-using-OpenVPN.)
+1. [How to use ipset to block connections](/RMerl/asuswrt-merlin.ng/wiki/Using-ipset)
+1. [Link Aggregation Setup](/RMerl/asuswrt-merlin.ng/wiki/Link-Aggregation)
+1. [Access modem Web UI on WAN port (no script)](/RMerl/asuswrt-merlin.ng/wiki/Access-modem-Web-UI-on-WAN-port-(no-script))
+1. [Enforce the use of Google Safesearch on your LAN](/RMerl/asuswrt-merlin.ng/wiki/Enforce-Safesearch)
+1. [How to have dedicated DHCP options bind to a specific SSID](/RMerl/asuswrt-merlin.ng/wiki/How-to-have-dedicated-DHCP-options-bind-to-a-specific-SSID)
+1. [Custom domains with dnsmasq](/RMerl/asuswrt-merlin.ng/wiki/Custom-domains-with-dnsmasq)
+1. [How to use Adblock using Pixelserv](https://github.com/RMerl/asuswrt-merlin.ng/wiki/How-to-use-Adblock-using-Pixelserv)
+1. [How to block scanners, bots, malware, ransomware](https://github.com/RMerl/asuswrt-merlin.ng/wiki/How-to-block-scanners,-bots,-malware,-ransomware)
+1. [Adaptive QoS Optimization](/RMerl/asuswrt-merlin.ng/wiki/Adaptive-QoS-Optimization)
+1. [Installing Tailscale through Entware](/RMerl/asuswrt-merlin.ng/wiki/Installing-Tailscale-through-Entware)
+
+## Misc HowTo and Guides
 
 1. [Email notification from your router](/RMerl/asuswrt-merlin.ng/wiki/Sending-Email)
 1. [WOL Script Wake Up Your Webserver On Internet Traffic](/RMerl/asuswrt-merlin.ng/wiki/WOL-Script-Wake-Up-Your-Webserver-On-Internet-Traffic)
@@ -156,91 +151,29 @@ Asuswrt-Merlin is a custom firmware designed for ASUS routers.
 1. [Installing and running openSSH on Merlin](/RMerl/asuswrt-merlin.ng/wiki/Installing-and-running-openSSH-on-Merlin)
 1. [Enable PXE booting into netboot.xyz](/RMerl/asuswrt-merlin.ng/wiki/Enable-PXE-booting-into-netboot.xyz)
 
-## Development
-
-1. [Download the latest source code from GitHub](/RMerl/asuswrt-merlin.ng/wiki/Download-the-latest-source-code-from-GitHub)
-1. [Compile from source](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Compile-Firmware-from-source)
-1. Setting up a virtual machine for building:
-   1. [Setting up a build VM under WSL2](/RMerl/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-under-WSL2)
-   1. [Setting up a build VM under Multipass](/RMerl/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-under-Multipass)
-   1. [Setting up a build VM in Docker](/RMerl/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-in-Docker)
-1. [Apply patches to source files](/RMerl/asuswrt-merlin.ng/wiki/Applying-patches-to-source-files)
-1. [Addons API](/RMerl/asuswrt-merlin.ng/wiki/Addons-API)
-1. **_OBSOLETE build instructions for older Linux versions_**:
-   1. [Compile from source using Ubuntu](/RMerl/asuswrt-merlin.ng/wiki/OBSOLETE-Compile-Firmware-from-source-using-Ubuntu)
-   1. [Compile from source using Linux Mint](/RMerl/asuswrt-merlin.ng/wiki/OBSOLETE-Compile-Firmware-from-source-using-Linux-Mint)
-   1. [Compiling from source using a Debian-based Linux Distribution](/RMerl/asuswrt-merlin.ng/wiki/OBSOLETE-Compiling-Firmware-from-source-using-a-Debian-based-Linux-Distribution)
-
 ## Reference
 
-- [Credits]
-- [Disclaimer]
-- [Privacy]
-- [Contact]
+1. [FAQ](/RMerl/asuswrt-merlin.ng/wiki/FAQ)
+1. [Credits](/RMerl/asuswrt-merlin.ng/wiki/Credits/)
+1. [Contact](/RMerl/asuswrt-merlin.ng/wiki/Contact/)
+1. [Disclaimer](/RMerl/asuswrt-merlin.ng/wiki/Disclaimer/)
+1. [Privacy](/RMerl/asuswrt-merlin.ng/wiki/Privacy-disclosure)
 
-[About]: ../About-Asuswrt
+[About]: /RMerl/asuswrt-merlin.ng/wiki/About-Asuswrt/
   "The history of custom firmware by RMerlin and its relationship to ASUS"
-[adaptiveQos]: ../Adaptive-QoS-Optimization
-[AiMesh]: ../AiMesh
-[AMTM]: ../AMTM
 [Changes-380]: https://www.asuswrt-merlin.net/changelog-380
   "The original development series, active from 2012 to 2018."
 [Changes-386]: https://www.asuswrt-merlin.net/changelog-386
-  "An alternative release track for the primary development series; final release November 2024."
+  "An alternative release track for the primary development series, final release on November 2024."
 [Changes-388]: https://www.asuswrt-merlin.net/changelog
   "The primary development series since November 2017; chances are this is what you want."
 [Changes-102]: https://www.asuswrt-merlin.net/changelog-3006
   "Built on top of Asuswrt 5.0 since July 2024; only available for select high-end models."
-[cifsMount]: ../Mounting-remote-CIFS-shares
-[conntrack]: ../Adjustable-TCPip-connection-tracking
-[Contact]: ../Contact
-[Credits]: ../Credits
-[cronJobs]: ../Scheduled-tasks-(cron-jobs)
-[customConfig]: ../Custom-config-files
-  "Drop-in files to modify the behavior of system services"
-[customDDNS]: ../Custom-DDNS
-  "DDNS service not in the pre-defined list? No problem, define it yourself!"
-[DDNS]: ../DDNS-services
-  "Self-updating domain name resource records for dynamic IP addresses"
-[deviceSupport]: ../Supported-Devices
-[Disclaimer]: ../Disclaimer
-[diskSpindown]: ../Disk-Spindown-when-idle
-[dnsCrypt]: ../Secure-DNS-queries-using-DNSCrypt
-[dnsDirector]: ../DNS-Director
-[dnsPrivacy]: ../DNS-Privacy
-[entwareAbout]: https://github.com/Entware/Entware/wiki
-[entwareDeluge]: ../Installing-Deluge-through-Entware
-[entwareLighttpd]: ../Lighttpd-web-server-with-PHP-support-through-Entware
-[entwareMjpg]: https://web.archive.org/web/20230203202759if_/http://www.hqt.ro/webcam-video-surveillance-via-mjpg-streamer-entware/
-[entwareRtorrent]: https://github.com/Entware/Entware/wiki/Using-Rtorrent
-[entwareSetup]: ../Entware
-[entwareTransmission]: ../Installing-Transmission-through-Entware
-[entwareTailscale]: ../Installing-Tailscale-through-Entware
-[FAQ]: ../FAQ
 [Features]: https://www.asuswrt-merlin.net/features
   "A list of all of the added and enhanced functionality in Merlin"
-[Installation]: ../Installation
+[Installation]: /RMerl/asuswrt-merlin.ng/wiki/Installation/
   "Upgrading from stock Asuswrt firmware to Merlin in three easy steps"
-[jffsPartition]: ../Jffs
-  "Make the most of your device's on-board storage with a new persistent partition"
-[nfsExports]: ../NFS-Exports
-[openVpnAbout]: ../About-OpenVPN
-[openVpnConfiguration]: ../Configuring-OpenVPN
-[openVpnKeygen]: ../Generating-OpenVPN-keys-using-Easy-RSA
-[openVpnStaticIp]: ../Static-ip-for-OpenVPN-clients
-[pbr-380]: ../Policy-based-routing-(manual-method)
-[pbr-386]: ../Policy-based-routing
-[pbrManual]: ../Policy-based-Port-routing-(manual-method)
-[Privacy]: ../Privacy-disclosure
-[Reverting]: ../Reverting
+[Reverting]: /RMerl/asuswrt-merlin.ng/wiki/Reverting/
   "Restoring your ASUS router to the factory state with stock Asuswrt firmware"
 [Screenshots]: https://www.asuswrt-merlin.net/screenshots
   "Example images of the Merlin interface"
-[SSH]: ../SSH
-  "Real power to manage your router can only be found at the command prompt"
-[tlsCertificates]: ../Custom-SSL-certificates
-[trafficMonitor]: ../Enhanced-Traffic-monitoring
-[userScripts]: ../User-scripts
-  "Customize almost any part of Merlin with simple shell scripts"
-[vpnDirector]: ../VPN-Director
-[wifiRadar]: ../Wi-Fi-Radar
