@@ -8,3 +8,5 @@ You can mount remote SMB shares on your router.  The syntax will be something li
 * user name and password are the same as the Asus login user name and password ???
 
 (backslashes must be doubled.)
+
+Anyone - please confirm / correct my "where:" guess work additon above !
