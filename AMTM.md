@@ -6,20 +6,20 @@ amtm is a shell-based front end that manages popular scripts for wireless router
 Starting with Asuswrt-Merlin 384.15, amtm is included in the firmware.
 
 amtm is maintained by [@decoderman](https://github.com/decoderman), aka thelonelycoder. [GitHub repo](https://github.com/decoderman/amtm), [Website](https://diversion.ch/amtm.html).  
-There are [support threads](https://www.snbforums.com/threads/amtm-4-2-the-asuswrt-merlin-terminal-menu-released-january-13-2024.79665/) at SNBForums that are dedicated to amtm.
+There are [support threads](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=16) at SNBForums that are dedicated to amtm.
 
  
 ## Features ##
 
 amtm currently supports these popular scripts:
 
-| Script | Maintainer | Infos |
+| Script name | Maintainer(s) | Infos |
 |--------|------------|------|
 | Diversion | thelonelycoder | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=10&starter_id=25480) |
 | Skynet | Adamm | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=14) |
 | FlexQoS | dave14305, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=8&starter_id=58901) |
 | YazFi | Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=13&starter_id=53009) |
-| scribe | cmkelley | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=7) |
+| scribe | cmkelley, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=7) |
 | x3mRouting | Xentrk | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=9) |
 | unbound Manager | Martineau | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=5) |
 | connmon |Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=18&starter_id=53009) |
@@ -27,10 +27,10 @@ amtm currently supports these popular scripts:
 | scMerlin | Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=23&starter_id=53009) |
 | spdMerlin | Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=19&starter_id=53009) |
 | uiDivStats | Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=15&starter_id=53009) |
-| uiScribe | Jack Yaz | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=24&starter_id=53009) |
+| uiScribe | Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=24&starter_id=53009) |
 | DNSCrypt | bigeyes0x0, SomeWhereOverTheRainBow | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=29&starter_id=64179) |
 | YazDHCP | Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=31&starter_id=53009) |
-| Vnstat | dev_null | [Link](https://www.snbforums.com/threads/beta-2-vnstat-on-merlin-ui-cli-and-email-data-use-monitoring-with-full-install-and-menu.70727/) |
+| Vnstat | dev_null, AMTM-OSR team | [Link](https://www.snbforums.com/threads/beta-2-vnstat-on-merlin-ui-cli-and-email-data-use-monitoring-with-full-install-and-menu.70727/) |
 | WireGuard Session Manager | Martineau | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=32&starter_id=13215) |
 | Asuswrt-Merlin-AdGuardHome-Installer | SomeWhereOverTheRainBow | [Link](https://www.snbforums.com/threads/new-release-asuswrt-merlin-adguardhome-installer.76506/) |
 | VPNMON-R3 | Viktor Jaep | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=36) |
@@ -49,7 +49,7 @@ amtm currently supports these popular scripts:
 
 amtm also offers an interface for managing a number of other features:
 
-| Other features | Maintainer |
+| Other amtm features | Maintainer(s) |
 |----------------|-----------|
 | Entware | zyxmon, ryzhovau, themiron |
 | USB disk check at boot | ColinTaylor, latenitetech, thelonelycoder |
@@ -69,7 +69,7 @@ amtm also offers an interface for managing a number of other features:
 | Automatic 3rd-party script updates | thelonelycoder
 | Add up to four of your own personal scripts to the menu | thelonelycoder
 
-Feel free to visit and contribute to the AMTM Orphaned Script Revival repo (AMTM-OSR): [Link](https://github.com/AMTM-OSR)
+Feel free to visit and contribute to the AMTM Orphaned Script Revival repo [AMTM-OSR](https://github.com/AMTM-OSR).
 
 ## Usage ##
 amtm can be launched over SSH, as there is no web interface for it.  In addition to enabling SSH support on your router, some of its scripts will have additional requirements, most commonly you will need to set _Enable JFFS custom scripts and configs_ on the web interface to _Yes_, under _Administration -> System_.  A USB disk is also required by many of its scripts.
@@ -86,5 +86,5 @@ Before installing any of the scripts it is strongly recommended that you read th
 ## amtm License ##
 amtm is free to use under the GNU General Public License, version 3 (GPL-3.0)
 
-## Screenshot amtm 6.0 ##
-[![amtm 6.0](https://cdn.imgchest.com/files/7w6c25ndqxy.png "amtm 6.0")](https://cdn.imgchest.com/files/7w6c25ndqxy.png "amtm 6.0")
+## Screenshot amtm 6.7.2 ##
+[![amtm 6.7.2](https://cdn.imgchest.com/files/33d1eea4ed17.png "amtm 6.7.2")](https://cdn.imgchest.com/files/33d1eea4ed17.png "amtm 6.7.2")
