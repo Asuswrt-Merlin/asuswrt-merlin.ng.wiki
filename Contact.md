@@ -2,7 +2,7 @@
 * **Download:** https://www.asuswrt-merlin.net/download
 * **Official support (on SNBForums):** https://www.snbforums.com/forums/asuswrt-merlin.42/
 * **AddOns support (on SNBForums):** https://www.snbforums.com/forums/asuswrt-merlin-addons.60/
-* **Twitter:** https://twitter.com/RMerlinDev
+* **Twitter:** https://x.com/RMerlinDev
 * **Email:** merlin (at) asuswrt-merlin (dot) net
 * **IRC:** RMerlin on Libera - #asuswrt channel
 * **Telegram:** [@asuswrt](https://t.me/asuswrt) channel
