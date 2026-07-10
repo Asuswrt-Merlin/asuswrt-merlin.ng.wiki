@@ -67,7 +67,13 @@ Called just after a partition got mounted.  The script is passed the mount point
 Called just before unmounting a partition.  Like pre-mount, this is a blocking script, so be careful with it.  The script is passed the mount point as an argument which can be used in the script using `$1`.
 
 ### dhcpc-event
-Called whenever a DHCP event occurs on the WAN interface.  The type of event is passed as an argument which can be used in the script using `$1`; possible event types in the version of `udhcpc` in ASUSWRT are `deconfig` (when udhcpc starts and when a lease is lost), `bound` (when a lease and new IP address are acquired), and `renew` (when a lease is renewed, but the IP did not change).
+Called after a DHCP event occured on the WAN interface.  Two arguments are passed to the script:
+* $1 - The type of event
+* $2 - either `4` (for IPv4) or `6` (for IPv6).
+
+The type of event for IPv4 can be `deconfig` (when udhcpc starts and when a lease is lost), `bound` (when a lease and new IP address are acquired), and `renew` (when a lease is renewed, but the IP did not change).
+
+IPv6 events are `started`, `stopped`, `unbound`, `bound`, `updated`, `rebound`, `informed` or `ra-updated`.
 
 ### openvpn-event
 Called whenever an OpenVPN server gets started/stopped, or an OpenVPN client connects to a remote server.  Uses the same syntax/parameters as the "up" and "down" scripts in OpenVPN. The `$script_type` environment variable indicates what sort of event occurred on the device `$dev`.
