@@ -16,9 +16,9 @@ Install the Tailscale Entware package.
 ```
 # opkg install tailscale
 Installing tailscale (1.58.2-1) to root...
-Downloading https://bin.entware.net/aarch64-k3.10/tailscale_1.58.2-1_aarch64-3.10.ipk
+Downloading https://bin.entware.net/aarch64-k3.10/tailscale_1.96.1-1_aarch64-3.10.ipk
 Installing ca-bundle (20230311-1) to root...
-Downloading https://bin.entware.net/aarch64-k3.10/ca-bundle_20230311-1_all.ipk
+Downloading https://bin.entware.net/aarch64-k3.10/tailscale_1.96.1-1_aarch64-3.10.ipk
 Configuring ca-bundle.
 Configuring tailscale.
 ```
