@@ -1022,6 +1022,348 @@ else
 fi
 ....
 
+== Name.com
+^https://www.name.com^
+
+Updates both IPv4 (A) and IPv6 (AAAA) DNS records through the Name.com CORE API v1.
+
+- Uses configurable domain, hostname, DNS record IDs, and API credentials.
+- Tracks consecutive update failures between cooldown periods and records HTTP response codes.
+- Enters a configurable cooldown period after repeated failures.
+- Automatically retries DNS updates after the cooldown period.
+- Uses a directory-based lock to prevent concurrent script execution.
+- Stores temporary state and lock data under `/tmp`.
+
+Before using this script:
+
+1. Create the required A and AAAA DNS records in your Name.com account.
+2. Retrieve their DNS Record IDs using the following command:
+
+```sh
+curl -s -u 'YOUR_USERNAME:YOUR_API_TOKEN' \
+'https://api.name.com/core/v1/domains/{domain}/records?perPage=500'
+```
+
+3. Configure the domain, hostname, record IDs, and API credentials in the script.
+4. Set `SCRIPT` to the actual absolute path of this script on your router.
+
+[source]
+....
+#!/bin/sh
+
+# ============================================================
+# Name.com DDNS configuration
+# ============================================================
+
+API_URL="https://api.name.com/core/v1/domains"
+API_AUTH="*****:*****"
+
+DOMAIN="*****"
+HOST="*****"
+
+API_A="*****"
+API_AAAA="*****"
+
+STATE="/tmp/namecom_ddns_state"
+LOCK="/tmp/namecom_ddns.lock"
+SCRIPT="/jffs/scripts/ddns-start"
+
+# Cooldown period in seconds (1200 = 20 minutes)
+COOLDOWN=1200
+
+# Consecutive failures before cooldown
+MAX_FAILURES=3
+
+# ============================================================
+# Worker mode: the background process already owns LOCK
+# ============================================================
+
+WORKER_MODE=0
+EXPECTED_UNTIL=0
+
+if [ "$1" = "--worker" ]; then
+    WORKER_MODE=1
+    EXPECTED_UNTIL="$2"
+fi
+
+KEEP_LOCK=0
+
+cleanup_lock() {
+    if [ "$KEEP_LOCK" != 1 ]; then
+        rmdir "$LOCK" 2>/dev/null
+    fi
+}
+
+if [ "$WORKER_MODE" = 1 ]; then
+    # Worker must inherit an existing lock
+    if [ ! -d "$LOCK" ]; then
+        logger -t DDNS "Worker aborted: lock not found"
+        exit 0
+    fi
+else
+    # Normal invocation must acquire the lock
+    if ! mkdir "$LOCK" 2>/dev/null; then
+        logger -t DDNS "Another DDNS process or cooldown worker is active; skipping"
+        /sbin/ddns_custom_updated 1
+        exit 0
+    fi
+fi
+
+trap cleanup_lock EXIT
+
+# ============================================================
+# Read state
+# Format: FAIL_COUNT UNTIL HTTP_A HTTP_AAAA
+# ============================================================
+
+FAIL_COUNT=0
+UNTIL=0
+HTTP_A=0
+HTTP_AAAA=0
+
+write_state() {
+    {
+        echo "FAIL_COUNT UNTIL HTTP_A HTTP_AAAA"
+        echo "$1 $2 $3 $4"
+    } > "$STATE"
+}
+
+if [ -f "$STATE" ]; then
+    HEADER=$(sed -n '1p' "$STATE")
+    if [ "$HEADER" = "FAIL_COUNT UNTIL HTTP_A HTTP_AAAA" ]; then
+        read -r FAIL_COUNT UNTIL HTTP_A HTTP_AAAA <<EOF
+$(sed -n '2p' "$STATE")
+EOF
+    else
+        FAIL_COUNT=0
+        UNTIL=0
+        HTTP_A=000
+        HTTP_AAAA=000
+    fi
+else
+    FAIL_COUNT=0
+    UNTIL=0
+    HTTP_A=000
+    HTTP_AAAA=000
+fi
+
+# Validate numeric fields
+case "$FAIL_COUNT" in
+    ''|*[!0-9]*) FAIL_COUNT=0 ;;
+esac
+
+case "$UNTIL" in
+    ''|*[!0-9]*) UNTIL=0 ;;
+esac
+
+# ============================================================
+# Check cooldown
+# ============================================================
+
+NOW=$(date +%s)
+
+if [ "$UNTIL" -gt "$NOW" ]; then
+    REMAIN=$((UNTIL - NOW))
+
+    logger -t DDNS \
+        "Cooldown active, ${REMAIN}s remaining; HTTP_A=$HTTP_A HTTP_AAAA=$HTTP_AAAA"
+
+    /sbin/ddns_custom_updated 1
+    exit 0
+fi
+
+# ============================================================
+# Cooldown expired
+# ============================================================
+
+if [ "$UNTIL" -gt 0 ]; then
+    logger -t DDNS "Cooldown expired, retrying Name.com update"
+
+    rm -f "$STATE"
+
+    FAIL_COUNT=0
+    UNTIL=0
+    HTTP_A=0
+    HTTP_AAAA=0
+fi
+
+# ============================================================
+# Get public IPv4 and IPv6 addresses
+# ============================================================
+
+IP4=$(curl -4 -fsS --connect-timeout 10 --max-time 20 https://api.ipify.org) || IP4=""
+IP6=$(curl -6 -fsS --connect-timeout 10 --max-time 20 https://api6.ipify.org) || IP6=""
+
+# If using ppp0
+# IP4=$(ip -4 addr show dev ppp0 | grep 'inet ' | awk '{print $2}' | cut -d/ -f1)
+# IP6=$(ip -6 addr show dev ppp0 | awk '/inet6/{print $2}' | cut -f 1 -d "/" | grep -v fe80)
+
+ip4_status=0
+ip6_status=0
+HTTP_A=000
+HTTP_AAAA=000
+
+if [ -z "$IP4" ]; then
+    logger -t DDNS "Failed to obtain public IPv4 address"
+fi
+
+if [ -z "$IP6" ]; then
+    logger -t DDNS "Failed to obtain public IPv6 address"
+fi
+
+# ============================================================
+# Update IPv4 record
+# ============================================================
+
+if [ -n "$IP4" ]; then
+    RESPONSE=$(curl -s --connect-timeout 15 --max-time 30 \
+        -w "\nHTTP_STATUS:%{http_code}" \
+        -X PUT \
+        -u "$API_AUTH" \
+        "${API_URL}/${DOMAIN}/records/${API_A}" \
+        -H 'Content-Type: application/json' \
+        -d '{
+            "answer": "'"$IP4"'",
+            "host": "'"$HOST"'",
+            "ttl": 300,
+            "type": "A"
+        }'
+    )
+
+    HTTP_A=$(echo "$RESPONSE" | tail -n1 | sed 's/HTTP_STATUS://')
+    [ -z "$HTTP_A" ] && HTTP_A=000
+
+    if [ "$HTTP_A" = "200" ]; then
+        ip4_status=1
+    fi
+else
+    HTTP_A=000
+    logger -t DDNS "Skipping A record update: public IPv4 unavailable"
+fi
+
+# ============================================================
+# Update IPv6 record
+# ============================================================
+
+if [ -n "$IP6" ]; then
+    RESPONSE=$(curl -s --connect-timeout 15 --max-time 30 \
+        -w "\nHTTP_STATUS:%{http_code}" \
+        -X PUT \
+        -u "$API_AUTH" \
+        "${API_URL}/${DOMAIN}/records/${API_AAAA}" \
+        -H 'Content-Type: application/json' \
+        -d '{
+            "answer": "'"$IP6"'",
+            "host": "'"$HOST"'",
+            "ttl": 300,
+            "type": "AAAA"
+        }'
+    )
+
+    HTTP_AAAA=$(echo "$RESPONSE" | tail -n1 | sed 's/HTTP_STATUS://')
+    [ -z "$HTTP_AAAA" ] && HTTP_AAAA=000
+
+    if [ "$HTTP_AAAA" = "200" ]; then
+        ip6_status=1
+    fi
+else
+    HTTP_AAAA=000
+    logger -t DDNS "Skipping AAAA record update: public IPv6 unavailable"
+fi
+
+# ============================================================
+# Log results
+# ============================================================
+
+logger -t DDNS \
+    "Result: ip4_status=$ip4_status HTTP_A=$HTTP_A ip6_status=$ip6_status HTTP_AAAA=$HTTP_AAAA"
+
+# ============================================================
+# Success: clear state
+# ============================================================
+
+if [ "$ip4_status" -eq 1 ] && [ "$ip6_status" -eq 1 ]; then
+    rm -f "$STATE"
+	
+    logger -t DDNS "Both DNS records updated successfully"
+
+    /sbin/ddns_custom_updated 1
+    exit 0
+fi
+
+# ============================================================
+# Failure: increment consecutive failure count
+# ============================================================
+
+FAIL_COUNT=$((FAIL_COUNT + 1))
+
+# ============================================================
+# Maximum failures reached: start cooldown
+# ============================================================
+
+if [ "$FAIL_COUNT" -ge "$MAX_FAILURES" ]; then
+
+    NOW=$(date +%s)
+    UNTIL=$((NOW + COOLDOWN))
+
+    write_state 0 "$UNTIL" "$HTTP_A" "$HTTP_AAAA"
+
+    logger -t DDNS \
+        "Failed ${MAX_FAILURES} consecutive times; HTTP_A=$HTTP_A HTTP_AAAA=$HTTP_AAAA; cooldown ${COOLDOWN}s ($((COOLDOWN / 60))m)"
+
+    # Transfer lock ownership to background worker
+    KEEP_LOCK=1
+
+    nohup sh -c '
+        DELAY="$1"
+        STATE="$2"
+        EXPECTED="$3"
+        LOCK="$4"
+        SCRIPT="$5"
+
+        trap "rmdir \"\$LOCK\" 2>/dev/null" EXIT
+
+        sleep "$DELAY"
+
+        # Verify that this worker still owns the current cooldown task
+        CURRENT_UNTIL=$(awk "NR==2 {print \$2}" "$STATE")
+
+        if [ "$CURRENT_UNTIL" != "$EXPECTED" ]; then
+            logger -t DDNS "Background retry cancelled: state changed"
+            rmdir "$LOCK" 2>/dev/null
+            exit 0
+        fi
+
+        # Protect against early wake-up or clock adjustment
+        NOW=$(date +%s)
+        if [ "$NOW" -lt "$EXPECTED" ]; then
+            sleep "$((EXPECTED - NOW))"
+        fi
+
+        logger -t DDNS "Background cooldown finished; restarting DDNS"
+
+        exec "$SCRIPT" --worker "$EXPECTED"
+    ' sh "$COOLDOWN" "$STATE" "$UNTIL" "$LOCK" "$SCRIPT" \
+        </dev/null >/dev/null 2>&1 &
+
+    /sbin/ddns_custom_updated 0
+    exit 0
+fi
+
+# ============================================================
+# Save failure state
+# ============================================================
+
+write_state "$FAIL_COUNT" 0 "$HTTP_A" "$HTTP_AAAA"
+
+logger -t DDNS \
+    "Update failed; consecutive failures=$FAIL_COUNT HTTP_A=$HTTP_A HTTP_AAAA=$HTTP_AAAA"
+
+/sbin/ddns_custom_updated 0
+
+exit 0
+....
+
 == Njalla
 ^https://njal.la/domains/^
 
