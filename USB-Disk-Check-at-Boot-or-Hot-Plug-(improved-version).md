@@ -33,6 +33,7 @@ This script only checks ext2, ext3 and ext4 filesystems and sends **all** output
         logger -t "pre-mount" "Checking filesystem on $1"
         e2fsck -p "$1" 2>&1 | logger -t "pre-mount"
     fi
+    exit 0
 
 ### Typical script
 This script is a cut down version of the Advanced script and is probably appropriate for most users. It contains only the sections that perform the checks. Types of `""`, `mbr`, `swap`, `apple_efi` and `unknown` are ignored. If you don't use HFS (i.e. Apple) disks you might want to remove that section of the code as well. Informational messages are sent to the router's syslog but the actual output from the fsck commands are sent to `/var/log/fsck.log`.
@@ -70,6 +71,7 @@ This script is a cut down version of the Advanced script and is probably appropr
         echo -e "\nStarting '$CHKCMD $1' at $(date)" >> $CHKLOG
         $CHKCMD "$1" >> $CHKLOG 2>&1
     fi
+    exit 0
 
 
 ### Advanced script
@@ -125,6 +127,7 @@ This script contains code blocks for every possible filesystem type to help docu
         echo -e "\nStarting '$CHKCMD $1' at $(date)" >> $CHKLOG
         $CHKCMD "$1" >> $CHKLOG 2>&1
     fi
+    exit 0
 
 ***
 
