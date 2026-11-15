@@ -21,7 +21,6 @@ amtm currently supports these popular scripts:
 | FlexQoS | dave14305, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=8&starter_id=58901) |
 | YazFi | Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=13&starter_id=53009) |
 | scribe | cmkelley, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=7) |
-| x3mRouting | Xentrk | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=9) |
 | unbound Manager | Martineau | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=5) |
 | connmon | Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=18&starter_id=53009) |
 | ntpMerlin | Jack Yaz, AMTM-OSR team | [Link](https://www.snbforums.com/forums/asuswrt-merlin-addons.60/?prefix_id=22&starter_id=53009) |
@@ -51,12 +50,14 @@ amtm currently supports these popular scripts:
 | Auto SSH-Key - SSH Keygen for AiMesh devices | JB_1366 | [Link](https://www.snbforums.com/threads/97834/) |
 | IOCMON - Asuswrt-Merlin Security Intelligence Monitor | Viktor Jaep | [Link](https://www.snbforums.com/threads/97925/) |
 | SendEmail - Script Tool to Send Email Notifications | Martinski | [Link](https://www.snbforums.com/threads/97946/) |
+| ASN Manager - Advanced Policy-Based Routing for Asuswrt-Merlin | NoName79 | [Link](https://www.snbforums.com/threads/97832/) |
+| Arteria - Live, animated map of your network’s traffic (AiMesh aware) | Scoty | [Link](https://www.snbforums.com/threads/98274/) |
 
 amtm also offers an interface for managing a number of other features:
 
 | Other amtm features | Maintainer(s) |
 |----------------|-----------|
-| Entware | zyxmon, ryzhovau, themiron |
+| Entware - Software repository for embedded devices | zyxmon, ryzhovau, themiron |
 | USB disk check at boot | ColinTaylor, latenitetech, thelonelycoder |
 | Format disk | thelonelycoder, ColinTaylor |
 | Router LED control, smart router LED scheduler | thelonelycoder |
