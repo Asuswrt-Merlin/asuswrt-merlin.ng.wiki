@@ -20,14 +20,14 @@ To download the source code for compilation purposes, you will need the followin
 
 Open the terminal and `cd` to a directory of your choosing. Note that you don't need to create a new directory for Asuswrt-Merlin, as cloning the repository via git will create a directory for you.
 
-Now, clone the repository: `git clone git://github.com/RMerl/asuswrt-merlin.git`.
+Now, clone the repository: `git clone git://github.com/Asuswrt-Merlin/asuswrt-merlin.git`.
 
 *This step will take some time depending on your computer's internet connection. About 1.5GiB of data will be downloaded (as of v378.55). Take a break, grab a cup of coffee, stretch your legs out.* 
->*(If you need only Master branch, you can clone in a little time with: `git clone git://github.com/RMerl/asuswrt-merlin.ng.git --depth=1 --single-branch`)*
+>*(If you need only Master branch, you can clone in a little time with: `git clone git://github.com/Asuswrt-Merlin/asuswrt-merlin.ng.git --depth=1 --single-branch`)*
 
 Here's what the output of this command will look like:
 
-    build@asuswrt-merlin:~$ git clone git://github.com/RMerl/asuswrt-merlin.ng.git
+    build@asuswrt-merlin:~$ git clone git://github.com/Asuswrt-Merlin/asuswrt-merlin.ng.git
     Cloning into asuswrt-merlin...
     remote: Counting objects: 76989, done.
     remote: Compressing objects: 100% (54069/54069), done.
@@ -95,7 +95,7 @@ As RMerlin continues to improve and update Asuswrt-Merlin, the code you previous
     remote: Total 318 (delta 60), reused 312 (delta 54)
     Receiving objects: 100% (318/318), 469.80 KiB | 455 KiB/s, done.
     Resolving deltas: 100% (60/60), completed with 11 local objects.
-    From git://github.com/RMerl/asuswrt-merlin
+    From git://github.com/Asuswrt-Merlin/asuswrt-merlin
      * [new branch]      nfs        -> origin/nfs
     Already up-to-date.
     build@asuswrt-merlin:~/asuswrt-merlin$

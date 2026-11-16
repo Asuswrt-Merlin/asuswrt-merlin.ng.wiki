@@ -1,7 +1,7 @@
 ## About user scripts
 While Asuswrt-Merlin only adds a limited number of new features over the original firmware, a lot of customizations can be achieved through the use of user scripts.  These will allow you to set up custom firewall rules, create jobs that can be run at scheduled intervals, or start new services.
 
-Those scripts are stored in the internal non-volatile flash in the [JFFS](https://github.com/RMerl/asuswrt-merlin.ng/wiki/JFFS) partition.  Support for these scripts must be enabled, under Administration -> System on the webui.
+Those scripts are stored in the internal non-volatile flash in the [JFFS](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/JFFS) partition.  Support for these scripts must be enabled, under Administration -> System on the webui.
 
 To enable user scripts on an aimesh node, SSH into the node and run the following commands:
 
@@ -79,10 +79,10 @@ IPv6 events are `started`, `stopped`, `unbound`, `bound`, `updated`, `rebound`, 
 Called whenever an OpenVPN server gets started/stopped, or an OpenVPN client connects to a remote server.  Uses the same syntax/parameters as the "up" and "down" scripts in OpenVPN. The `$script_type` environment variable indicates what sort of event occurred on the device `$dev`.
 
 ### ddns-start
-Called at the end of a DDNS update process.  This script is also called when setting the DDNS type to "Custom".  The script gets passed the WAN IPv4 as the first argument, and the WAN IPv6 as the second argument (if there is one).  When handling a "Custom" DDNS, this script is also responsible for reporting the success or failure of the update process.  See the [Custom DDNS](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Custom-DDNS) section for more information.
+Called at the end of a DDNS update process.  This script is also called when setting the DDNS type to "Custom".  The script gets passed the WAN IPv4 as the first argument, and the WAN IPv6 as the second argument (if there is one).  When handling a "Custom" DDNS, this script is also responsible for reporting the success or failure of the update process.  See the [Custom DDNS](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Custom-DDNS) section for more information.
 
 ### update-notification
-Called when the scheduled new firmware version availability check detects there's a new firmware available for download. See [update notification example](https://github.com/RMerl/asuswrt-merlin.ng/wiki/update-notification-example) for more info.
+Called when the scheduled new firmware version availability check detects there's a new firmware available for download. See [update notification example](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/update-notification-example) for more info.
 
 ### qos-start
 Called when Traditional QOS or Cake are done creating their stop/start script, and before running it.  You can use this script to modify the /etc/cake-qos.conf config file (contains variables used by Cake) or /tmp/qos (generated for both modes, to create/remove the tc qdisc/rule entries).  This script gets one argument passed as parameter, which will contain "init" (when about to start QOS) or "rules" (when iptables rules have been configured for Traditional QOS).  This script is run in a blocking call and will pause starting QOS until it completes.
@@ -95,7 +95,7 @@ Called when a WireGuard client is stopped or started.  The client unit number (1
 
 
 ## Postconf scripts
-Note that in addition to these, you can also use the numerous postconf scripts supported by the firmware, which allow you to execute a script between the moment a service's config file is generated and the service is about to be executed.  See the [Postconf scripts](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Custom-config-files#postconf-scripts) section for more information.
+Note that in addition to these, you can also use the numerous postconf scripts supported by the firmware, which allow you to execute a script between the moment a service's config file is generated and the service is about to be executed.  See the [Postconf scripts](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Custom-config-files#postconf-scripts) section for more information.
 
 
 ## Creating scripts

@@ -1,6 +1,6 @@
 I'd like to share a little project of mine. My TV can display a webpage in full screen accessible from the home screen via a launcher button. So I thought it would be convenient for friends an relatives who come by to be able to get the Guest Wifi QR code directly from my TV and join the network in a simple way.
 
-Inspired by others threads and docs ([here](https://blog.tldnr.org/2019/11/11/Guest-Wifi/), [here](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Setting-a-random-password-for-guest-wifi) and [there](https://linux.die.net/man/1/qrencode)), I made a little script that is launched every night by a cron task. Basically it does 2 things :
+Inspired by others threads and docs ([here](https://blog.tldnr.org/2019/11/11/Guest-Wifi/), [here](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Setting-a-random-password-for-guest-wifi) and [there](https://linux.die.net/man/1/qrencode)), I made a little script that is launched every night by a cron task. Basically it does 2 things :
 
 1. Rotate my guest wifi password every night with a new random value
 1. Update a webpage hosted locally on lighttpd, that display the new password, in plain text and in a qr code

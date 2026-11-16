@@ -15,4 +15,4 @@ Click the Save button next to Backup JFFS partition to back up the complete cont
 
 If you have a configuration or a script that you like, it's recommended that you store a JFFS partition backup file in case the router is reset or the partition is erased accidentally.
 
-See also: [NVRAM Save Restore Utility](https://github.com/RMerl/asuswrt-merlin.ng/wiki/NVRAM-Save-Restore-Utility) for backing up/restoring NVRAM Settings.
+See also: [NVRAM Save Restore Utility](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/NVRAM-Save-Restore-Utility) for backing up/restoring NVRAM Settings.

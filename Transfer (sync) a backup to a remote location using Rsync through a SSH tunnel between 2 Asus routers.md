@@ -53,8 +53,8 @@ The CRU command will be used to setup the CRON job:
 
 I also use:
 * **JFFS**, 
-* **fstab**, one of the [Custom config files](https://github.com/RMerl/asuswrt-merlin/wiki/Custom-config-files) and 
-* the ["User scripts"](https://github.com/RMerl/asuswrt-merlin/wiki/User-scripts) of RMerlin firmware version. Two user scripts will be setup:
+* **fstab**, one of the [Custom config files](https://github.com/Asuswrt-Merlin/asuswrt-merlin/wiki/Custom-config-files) and 
+* the ["User scripts"](https://github.com/Asuswrt-Merlin/asuswrt-merlin/wiki/User-scripts) of RMerlin firmware version. Two user scripts will be setup:
  * **init-start**
  * **post-mount**
 
@@ -63,7 +63,7 @@ I also use:
  * **transfert-bckp-8075.sh** to handle the 8075 backup transfer to RT-1080
  * **mail.sh** to notify by email users of the result of the transfers.
 
-[JFFS](http://en.wikipedia.org/wiki/JFFS) is a [writable section of the flash memory](https://github.com/RMerl/asuswrt-merlin/wiki/Jffs) used to store some user's data/program/scripts. Intrinsically, the router is a device with no permanent memory, memory being erased on each shutdown, with the exception of the JFFS space. Please note that the JFFS space has to be also backup because **it could be** overwritten by a new firmware version.
+[JFFS](http://en.wikipedia.org/wiki/JFFS) is a [writable section of the flash memory](https://github.com/Asuswrt-Merlin/asuswrt-merlin/wiki/Jffs) used to store some user's data/program/scripts. Intrinsically, the router is a device with no permanent memory, memory being erased on each shutdown, with the exception of the JFFS space. Please note that the JFFS space has to be also backup because **it could be** overwritten by a new firmware version.
 
 [Fstab](http://en.wikipedia.org/wiki/Fstab) is a linux configuration file used to mount the disks. This file will be stored in the folder **Config** located under **JFFS**. The User's Scripts are event-triggered and will be used to initiate some actions on the router reboot, and on the post-mount of the disk/partitions. The **User's scripts** are located under the folder "**scripts**" also under **JFFS**. Therefore, when backing up the JFFS space, at the same time I backup **fstab** and the **scripts**.
 
@@ -117,8 +117,8 @@ Enable ssh and jffs and format jffs
 
 ***
 > * You can also install Optware on a flash drive with this tutorial: 
-> [https://github.com/RMerl/asuswrt-merlin/wiki/Initialize-OPTWARE]
-> (https://github.com/RMerl/asuswrt-merlin/wiki/Initialize-OPTWARE)
+> [https://github.com/Asuswrt-Merlin/asuswrt-merlin/wiki/Initialize-OPTWARE]
+> (https://github.com/Asuswrt-Merlin/asuswrt-merlin/wiki/Initialize-OPTWARE)
 > * Another tutorial: 
 > [https://www.asuswrt.eu/how-to-install-optware/]
 > (https://www.asuswrt.eu/how-to-install-optware/)

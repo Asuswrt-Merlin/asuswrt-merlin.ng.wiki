@@ -5,9 +5,9 @@ There are 3 different methods of QoS available - Device priority, Traditional, a
 
 ### Configuration
 
-There are limitations in the stock Adaptive QoS provided by Asus, which has led to FreshJR creating his modification script.  For installation and configuration of FreshJRQoS, use [AMTM](/RMerl/asuswrt-merlin.ng/wiki/AMTM) and select the FreshJRQoS script.
+There are limitations in the stock Adaptive QoS provided by Asus, which has led to FreshJR creating his modification script.  For installation and configuration of FreshJRQoS, use [AMTM](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/AMTM) and select the FreshJRQoS script.
 
-One aspect of QoS configuration is which queueing discipline to use.  For more information on queueing, see [QoS Queue Disciplines](/RMerl/asuswrt-merlin.ng/wiki/QoS-Queue-Disciplines).
+One aspect of QoS configuration is which queueing discipline to use.  For more information on queueing, see [QoS Queue Disciplines](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/QoS-Queue-Disciplines).
 
 In general, you want to use the following settings:
 * FreshJRQoS script
@@ -24,7 +24,7 @@ If you have a very fast connection, e.g. gigabit, you will struggle to find a ro
 
 #### Adaptive QoS breaks DHCP renewal
 
-**_Note: Release 386.1 added [a fix](https://github.com/RMerl/asuswrt-merlin.ng/commit/bde9b9e36ec3f6adb10c2767ce1a6894e39c4e0a) to address this problem. The following information may no longer be applicable._**
+**_Note: Release 386.1 added [a fix](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/commit/bde9b9e36ec3f6adb10c2767ce1a6894e39c4e0a) to address this problem. The following information may no longer be applicable._**
 
 If you are having problems with your WAN connection dropping or DHCP failing to renew, and you have Adaptive QoS enabled, you may be suffering from this problem.  Asus Adaptive QoS puts in place an iptables rule that blocks DHCP renewal when your lease expires.  For some reason new DHCP requests go through, but DHCP renewals do not.  If you are on a generous ISP which sets leases for days or weeks, you would not notice.  If you are on a less generous ISP like AT&T which sets DHCP lease for 10 minutes, your DHCP renewal fails and your WAN connection will drop every 10 minutes, all day long.
 

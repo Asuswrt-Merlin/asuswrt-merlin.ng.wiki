@@ -30,12 +30,12 @@ The definition of the **Accept DNS Configuration** field values are as follows:
 ### Using dnsmasq with Policy Rules
 Enabling **dnsmasq** with Policy Rules is done by setting "_Accept DNS Configuration_" to either "_Relaxed_,  "_Strict_" or "_Disabled_". The one disadvantage is this will cause DNS to "leak" for clients assigned to the VPN Client.
 
-To mitigate the DNS leak issue, the [DNSFilter](https://github.com/RMerl/asuswrt-merlin.ng/wiki/DNS-Filter) feature available on the LAN page can be used to configure a custom DNS for each LAN client. LAN clients assigned to use the VPN will get a DNS from the VPN Server end-point and LAN clients assigned to use the WAN interface will get a DNS from the same geo-location as the WAN interface. 
+To mitigate the DNS leak issue, the [DNSFilter](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/DNS-Filter) feature available on the LAN page can be used to configure a custom DNS for each LAN client. LAN clients assigned to use the VPN will get a DNS from the VPN Server end-point and LAN clients assigned to use the WAN interface will get a DNS from the same geo-location as the WAN interface. 
 
 Note that if there are multiple rules for a given client's IP (for instance if it has one rule stating that all its traffic is to go through the VPN, and an exception rule stating that traffic for a specific destination IP is to be kept through the WAN), all of its name resolution will still go through the VPN server's specified DNS.  This is because the router has no way of knowing if the DNS query is related to a specific destination.  Therefore, the safest behaviour gets used, and all the queries done by that client will use the VPN server's DNS.
 
 ### Other Policy Routing Solutions
-* You CANNOT configure a policy that will be based on a port through the webui - only on IPs (or subnets).  If you need more flexibility in your rules, you can look at this [method](/RMerl/asuswrt-merlin.ng/wiki/Policy-based-Port-routing-(manual-method)) for port routing.
+* You CANNOT configure a policy that will be based on a port through the webui - only on IPs (or subnets).  If you need more flexibility in your rules, you can look at this [method](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Policy-based-Port-routing-(manual-method)) for port routing.
 * The  [x3mRouting ~ Selective Routing for Asuswrt-Merlin Firmware](https://github.com/Xentrk/x3mRouting) solution makes use of the IPSET technique for selective routing and includes additional selective routing features for LAN Clients, OpenVPN Clients and OpenVPN Servers.
 * [YazFi](https://github.com/jackyaz/YazFi) offers the ability to route Guest WiFi Networks to a VPN Client.
 

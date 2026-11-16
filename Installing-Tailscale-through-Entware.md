@@ -6,7 +6,7 @@ https://tailscale.com/kb/1151/what-is-tailscale
 ## Prerequisites
 This installation guide assumes you are already familiar with the general operation of Tailscale. [Extensive documentation](https://tailscale.com/kb/1017/install) is available on the Tailscale website and it is not the purpose of this guide to replicate it here.
 
-You must already have a working installation of [Entware](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Entware#the-easy-way) on your router.
+You must already have a working installation of [Entware](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Entware#the-easy-way) on your router.
 
 You also need to have created a Tailscale account to use with your devices. https://tailscale.com/kb/1017/install#step-1-sign-up-for-an-account
 ## Installation
@@ -34,7 +34,7 @@ PRECMD="modprobe tun"
 ARGS="--state=/opt/var/tailscaled.state --statedir=/opt/var/lib/tailscale"
 PREARGS="nohup"
 ```
-Create a `/jffs/scripts/firewall-start` [user script](https://github.com/RMerl/asuswrt-merlin.ng/wiki/User-scripts) as follows, or add the line to the existing script if you have one. Remember to make the script executable.
+Create a `/jffs/scripts/firewall-start` [user script](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/User-scripts) as follows, or add the line to the existing script if you have one. Remember to make the script executable.
 ```
 #!/bin/sh
 if [ -x /opt/bin/tailscale ]; then tailscale down; tailscale up; fi
@@ -94,7 +94,7 @@ Many other options are available including LAN to LAN setups but that is beyond 
 
 ## Updating Tailscale (or not).
 ### Updating through Entware
-The Tailscale Entware package is periodically updated and can be upgraded just like any other Entware package using `opkg upgrade`. See [Known Issues](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Installing-Tailscale-through-Entware/#known-issues) below.
+The Tailscale Entware package is periodically updated and can be upgraded just like any other Entware package using `opkg upgrade`. See [Known Issues](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Installing-Tailscale-through-Entware/#known-issues) below.
 ```
 # opkg update
 Downloading https://bin.entware.net/aarch64-k3.10/Packages.gz

@@ -41,4 +41,4 @@ Assume your AsusWRT-Merlin router is 192.168.1.1; Login to GUI
 Frankenstein'd together from information found @
 * https://programmingflow.com/2015/04/08/boot-any-machine-in-your-home-with-pxe.html
 * https://netboot.xyz/docs/kb/networking/edgerouter/
-* https://github.com/RMerl/asuswrt-merlin.ng/wiki/Custom-config-files
+* https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Custom-config-files

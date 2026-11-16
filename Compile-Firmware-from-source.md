@@ -22,7 +22,7 @@ for builds is by using Canonical's Multipass.  See [Setting up Build VM under Mu
 ### *Docker container as a build VM*
 
 For those who appreciate an even more abstracted build (and want to delegate the setup of the build VM to someone else),
-GNUTon has put together and maintains a Docker container with all the tools already set up.  See [Setting up a build VM in Docker](/RMerl/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-in-Docker) for links to his work.  When using this, you can skip all the steps
+GNUTon has put together and maintains a Docker container with all the tools already set up.  See [Setting up a build VM in Docker](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-in-Docker) for links to his work.  When using this, you can skip all the steps
 of the Linux environment setup and jump right to compiling.
 
 Nota bene for Mac users: The kernel sources will require a CASE-SENSITIVE filesystem to build!  If you are using the 
@@ -93,12 +93,12 @@ xutils-dev lib32z1-dev lib32stdc++6 xsltproc gtk-doc-tools libelf1:i386 gengetop
 Now we are going to download RMerlin's hard work.
 
 > **Note**:
-> A very detailed guide on how to download the source code can be found [on this Wiki page](/RMerl/asuswrt-merlin.ng/wiki/Download-the-latest-source-code-from-GitHub).
+> A very detailed guide on how to download the source code can be found [on this Wiki page](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Download-the-latest-source-code-from-GitHub).
 
 ```bash
 cd $HOME
-git clone https://github.com/RMerl/am-toolchains
-git clone https://github.com/RMerl/asuswrt-merlin.ng
+git clone https://github.com/Asuswrt-Merlin/am-toolchains
+git clone https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng
 ```
 
 It's recommended not to compile directly from your cloned repo, but instead to work on a copy of it.  This allows you to easily clean things up simply by re-syncing it with your clean copy.
@@ -230,8 +230,8 @@ make rt-be92u
 
 ## References
 
-1. [Asuswrt-merlin build script](https://github.com/RMerl/asuswrt-merlin.ng/blob/master/tools/build-all)
-2. [Asuswrt-merlin toolchains](https://github.com/RMerl/am-toolchains)
+1. [Asuswrt-merlin build script](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/blob/master/tools/build-all)
+2. [Asuswrt-merlin toolchains](https://github.com/Asuswrt-Merlin/am-toolchains)
 
 ## Useful links
 
