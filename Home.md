@@ -48,12 +48,11 @@ This is the official Wiki/documentation for Asuswrt-merlin, a custom firmware de
 
 #### Entware
 1. [Setting up Entware](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Entware) (Optware alternative)
-2. [Setting up Entware](https://github.com/Entware-ng/Entware-ng/wiki/Install-on-asuswrt-merlin-firmware) (External link)
-3. [Installing Transmission through Entware](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Installing-Transmission-through-Entware)
-4. [Lighttpd web server with PHP support through Entware](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Lighttpd-web-server-with-PHP-support-through-Entware)
-5. [Installing RTorrent through Entware](https://github.com/Entware-ng/Entware-ng/wiki/Using-Rtorrent) (External link)
-6. [Installing Deluge through Entware](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Installing-Deluge-through-Entware)
-7. [Webcam video surveillance Entware](http://www.hqt.ro/webcam-video-surveillance-via-mjpg-streamer-entware/) (External link)
+2. [Installing Transmission through Entware](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Installing-Transmission-through-Entware)
+3. [Lighttpd web server with PHP support through Entware](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Lighttpd-web-server-with-PHP-support-through-Entware)
+4. [Installing RTorrent through Entware](https://github.com/Entware-ng/Entware-ng/wiki/Using-Rtorrent) (External link)
+5. [Installing Deluge through Entware](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Installing-Deluge-through-Entware)
+6. [Webcam video surveillance Entware](http://www.hqt.ro/webcam-video-surveillance-via-mjpg-streamer-entware/) (External link)
 
 #### Chroot Debian
 1. [Plex Media Server on Arm Routers](http://www.hqt.ro/plex-media-server-through-debian-arm/) (External link, [Accessed by The Wayback Machine](https://web.archive.org/web/20230130003657/https://hqt.ro/plex-media-server-through-debian-arm/)) 
@@ -71,10 +70,6 @@ This is the official Wiki/documentation for Asuswrt-merlin, a custom firmware de
    3. [Setting up a build environment in Docker](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Setting-up-Build-Environment-in-Docker)
 4. [Apply patches to source files](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Applying-patches-to-source-files)
 5. [Addons API](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Addons-API)
-6. **_OBSOLETE build instructions for older Linux versions_**:
-    1. [Compile from source using Ubuntu](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/OBSOLETE-Compile-Firmware-from-source-using-Ubuntu)
-    2. [Compile from source using Linux Mint](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/OBSOLETE-Compile-Firmware-from-source-using-Linux-Mint)
-    3. [Compiling from source using a Debian-based Linux Distribution](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/OBSOLETE-Compiling-Firmware-from-source-using-a-Debian-based-Linux-Distribution)
 
 ### Networking HowTo and Guides
 1. [Iptables tricks and tips](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Iptables-tips)
