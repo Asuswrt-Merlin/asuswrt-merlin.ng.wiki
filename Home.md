@@ -105,12 +105,11 @@ This is the official Wiki/documentation for Asuswrt-merlin, a custom firmware de
 14. [USB Disk Check at Boot or Hot Plug (improved version)](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/USB-Disk-Check-at-Boot-or-Hot-Plug-(improved-version))
 15. [Minidlna - Common Issues & Solutions](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Minidlna-‐-Common-Issues-&-Solutions)
 16. [pyTivo - How-To Guide](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/pyTivo-on-AsusWRT-Merlin-Router-‐-How-To-Guide)
-17. [Setting up an NTP time server for your LAN](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Setting-up-an-NTP-time-server-for-your-LAN)
-18. [Disk formatting](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Disk-formatting)
-19. [Change the webui language](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Change-the-webui-language-when-it's-factory-locked)
-20. [Restart WAN interface when internet is down](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Restart-WAN-interface-when-internet-is-down)
-21. [Installing and running openSSH on Merlin](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Installing-and-running-openSSH-on-Merlin)
-23. [Enable PXE booting into netboot.xyz](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Enable-PXE-booting-into-netboot.xyz)
+17. [Disk formatting](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Disk-formatting)
+18. [Change the webui language](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Change-the-webui-language-when-it's-factory-locked)
+19. [Restart WAN interface when internet is down](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Restart-WAN-interface-when-internet-is-down)
+20. [Installing and running openSSH on Merlin](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Installing-and-running-openSSH-on-Merlin)
+21. [Enable PXE booting into netboot.xyz](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Enable-PXE-booting-into-netboot.xyz)
 
 ### Reference:
 1. [FAQ](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/FAQ)
