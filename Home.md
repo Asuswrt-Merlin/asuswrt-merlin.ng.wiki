@@ -68,8 +68,7 @@ This is the official Wiki/documentation for Asuswrt-merlin, a custom firmware de
    1. [Setting up a build VM under WSL2](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-under-WSL2)
    2. [Setting up a build VM under Multipass](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Setting-up-Build-VM-under-Multipass)
    3. [Setting up a build environment in Docker](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Setting-up-Build-Environment-in-Docker)
-4. [Apply patches to source files](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Applying-patches-to-source-files)
-5. [Addons API](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Addons-API)
+4. [Addons API](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Addons-API)
 
 ### Networking HowTo and Guides
 1. [Iptables tricks and tips](/Asuswrt-Merlin/asuswrt-merlin.ng/wiki/Iptables-tips)
