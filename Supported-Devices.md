@@ -20,7 +20,7 @@ Models supported by the main developer:
  * RT-BE58_Go
  * GT-BE19000AI
 
-Models supported by [Gnuton's fork](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-gnuton):
+Models supported by [Gnuton's fork](https://gnuton.asuswrt-merlin.net):
  * DSL-AC68U
  * DSL-AX82U/DSL-AX5400
  * RT-AX82U v1
