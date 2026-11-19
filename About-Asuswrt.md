@@ -21,4 +21,4 @@ The general goal of this project is to provide an alternative to the original fi
 
 
 ### Model compatibility
-Due to the large number of Asus routers available, only a few specific models are supported by Asuswrt-Merlin.  Some additional models are supported by other developers who maintain their own forked version of the firmware.  The main official fork is [Gnuton's](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-gnuton), which focuses on supporting additional models without diverging too far from the main Asuswrt-Merlin code.
+Due to the large number of Asus routers available, only a few specific models are supported by Asuswrt-Merlin.  Some additional models are supported by other developers who maintain their own forked version of the firmware.  The main official fork is [Gnuton's](https://gnuton.asuswrt-merlin.net), which focuses on supporting additional models without diverging too far from the main Asuswrt-Merlin code.
