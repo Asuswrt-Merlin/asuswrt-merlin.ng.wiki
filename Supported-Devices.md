@@ -34,6 +34,9 @@ Models supported by [Gnuton's fork](https://gnuton.asuswrt-merlin.net):
  * ZenWiFi XT8 / RT-AX95Q v1
  * ZenWifi ET8 / RT-AXE95Q
  * GT-BE98/GT-BE25000
+ * RT-BE58U
+ * RT-BE82U
+ * RT-BE82M
 
 No longer supported
  * RT-N16
