@@ -1,4 +1,4 @@
-List of supported models:
+Models supported by the main developer:
 
  * RT-AX88U
  * GT-AX11000
@@ -19,6 +19,21 @@ List of supported models:
  * RT-BE92U
  * RT-BE58_Go
  * GT-BE19000AI
+
+Models supported by [Gnuton's fork](https://github.com/Asuswrt-Merlin/asuswrt-merlin.ng-gnuton):
+ * DSL-AC68U
+ * DSL-AX82U/DSL-AX5400
+ * RT-AX82U v1
+ * RT-AX82U v2
+ * RT-AX92U
+ * TUF-AX5400 v1
+ * TUF-AX3000 v1
+ * TUF-AX3000 v2
+ * RT-AX58U v2
+ * RT-AX5400
+ * ZenWiFi XT8 / RT-AX95Q v1
+ * ZenWifi ET8 / RT-AXE95Q
+ * GT-BE98/GT-BE25000
 
 No longer supported
  * RT-N16
