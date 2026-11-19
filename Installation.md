@@ -1,6 +1,7 @@
 ### General installation notes:
 
 You can download the firmware from [https://www.asuswrt-merlin.net/download](https://www.asuswrt-merlin.net/download).
+If your model is covered by Gnuton's fork, head here: [https://gnuton.asuswrt-merlin.net/firmware/](https://gnuton.asuswrt-merlin.net/firmware/)
 
 Since Asuswrt-Merlin is mostly a variant of the original Asuswrt, it means that there is no special procedure to flash it.  Just flash it the same way you would flash any regular Asus firmware.  A few notes:
 
